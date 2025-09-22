@@ -409,7 +409,7 @@ Generated from LordsTrade Calculator
                   <div className="space-y-3">
                     <div className="flex justify-between items-center text-lg font-bold">
                       <span>Total Gems:</span>
-                      <span className="text-gold">{totalGems.toLocaleString()}</span>
+                      <span className="text-gold">{combinedTotalGems.toLocaleString()}</span>
                     </div>
 
                     <div className="space-y-2">
