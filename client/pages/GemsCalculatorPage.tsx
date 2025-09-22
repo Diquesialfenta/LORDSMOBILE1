@@ -384,6 +384,15 @@ Generated from LordsTrade Calculator
               {selectedItems.length > 0 ? (
                 <>
                   <div className="max-h-60 overflow-y-auto space-y-2">
+                    {troopsQuote?.totalGems ? (
+                      <div className="flex justify-between items-center text-sm">
+                        <div className="flex-1">
+                          <div className="font-medium truncate">Troops Training (from Troops Calculator)</div>
+                          <div className="text-muted-foreground">Total</div>
+                        </div>
+                        <div className="font-medium">{troopsQuote.totalGems.toLocaleString()}</div>
+                      </div>
+                    ) : null}
                     {selectedItems.map((item, index) => (
                       <div key={index} className="flex justify-between items-center text-sm">
                         <div className="flex-1">
