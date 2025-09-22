@@ -187,6 +187,22 @@ const gemsCalculatorData: CalculatorSection[] = [
 
 export default function GemsCalculatorPage() {
   const [sections, setSections] = useState<CalculatorSection[]>(gemsCalculatorData);
+  const [troopsQuote, setTroopsQuote] = useState<{ totalGems: number; troops: { name: string; quantity: number }[] } | null>(null);
+
+  useEffect(() => {
+    const load = () => {
+      try {
+        const raw = localStorage.getItem("lordsTrade.troopsQuote");
+        if (raw) setTroopsQuote(JSON.parse(raw));
+      } catch {}
+    };
+    load();
+    const onStorage = (e: StorageEvent) => {
+      if (e.key === "lordsTrade.troopsQuote") load();
+    };
+    window.addEventListener("storage", onStorage);
+    return () => window.removeEventListener("storage", onStorage);
+  }, []);
 
   const updateQuantity = (sectionId: string, itemId: string, newQuantity: number) => {
     setSections((prev) =>
