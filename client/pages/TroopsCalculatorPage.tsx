@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -42,19 +42,19 @@ interface TroopType {
 const troopTypes: TroopType[] = [
   // T1 Troops
   {
-    id: "t1_infantry",
-    name: "T1 Infantry",
+    id: "grunt",
+    name: "Grunt",
     icon: Shield,
     tier: 1,
-    quantity: 0,
+    quantity: 1000000,
     baseTrainingTime: 60, // 1 minute
     baseResourceCost: { food: 100, stone: 0, wood: 100, ore: 0, gold: 25 },
     mightGain: 2,
     gemCostPerHour: 20
   },
   {
-    id: "t1_ranged",
-    name: "T1 Ranged",
+    id: "archer",
+    name: "Archer",
     icon: Target,
     tier: 1,
     quantity: 0,
@@ -64,8 +64,8 @@ const troopTypes: TroopType[] = [
     gemCostPerHour: 20
   },
   {
-    id: "t1_cavalry",
-    name: "T1 Cavalry",
+    id: "cataphract",
+    name: "Cataphract",
     icon: Zap,
     tier: 1,
     quantity: 0,
@@ -75,8 +75,8 @@ const troopTypes: TroopType[] = [
     gemCostPerHour: 20
   },
   {
-    id: "t1_siege",
-    name: "T1 Siege",
+    id: "ballista",
+    name: "Ballista",
     icon: Flame,
     tier: 1,
     quantity: 0,
@@ -87,8 +87,8 @@ const troopTypes: TroopType[] = [
   },
   // T2 Troops
   {
-    id: "t2_infantry",
-    name: "T2 Infantry",
+    id: "gladiator",
+    name: "Gladiator",
     icon: Shield,
     tier: 2,
     quantity: 0,
@@ -98,8 +98,8 @@ const troopTypes: TroopType[] = [
     gemCostPerHour: 20
   },
   {
-    id: "t2_ranged",
-    name: "T2 Ranged",
+    id: "sharpshooter",
+    name: "Sharpshooter",
     icon: Target,
     tier: 2,
     quantity: 0,
@@ -109,8 +109,8 @@ const troopTypes: TroopType[] = [
     gemCostPerHour: 20
   },
   {
-    id: "t2_cavalry",
-    name: "T2 Cavalry",
+    id: "reptilian_rider",
+    name: "Reptilian Rider",
     icon: Zap,
     tier: 2,
     quantity: 0,
@@ -120,8 +120,8 @@ const troopTypes: TroopType[] = [
     gemCostPerHour: 20
   },
   {
-    id: "t2_siege",
-    name: "T2 Siege",
+    id: "catapult",
+    name: "Catapult",
     icon: Flame,
     tier: 2,
     quantity: 0,
@@ -132,8 +132,8 @@ const troopTypes: TroopType[] = [
   },
   // T3 Troops
   {
-    id: "t3_infantry",
-    name: "T3 Infantry",
+    id: "royal_guard",
+    name: "Royal Guard",
     icon: Shield,
     tier: 3,
     quantity: 0,
@@ -143,8 +143,8 @@ const troopTypes: TroopType[] = [
     gemCostPerHour: 20
   },
   {
-    id: "t3_ranged",
-    name: "T3 Ranged",
+    id: "stealth_sniper",
+    name: "Stealth Sniper",
     icon: Target,
     tier: 3,
     quantity: 0,
@@ -154,8 +154,8 @@ const troopTypes: TroopType[] = [
     gemCostPerHour: 20
   },
   {
-    id: "t3_cavalry",
-    name: "T3 Cavalry",
+    id: "royal_cavalry",
+    name: "Royal Cavalry",
     icon: Zap,
     tier: 3,
     quantity: 0,
@@ -165,8 +165,8 @@ const troopTypes: TroopType[] = [
     gemCostPerHour: 20
   },
   {
-    id: "t3_siege",
-    name: "T3 Siege",
+    id: "fire_trebuchet",
+    name: "Fire Trebuchet",
     icon: Flame,
     tier: 3,
     quantity: 0,
@@ -177,8 +177,8 @@ const troopTypes: TroopType[] = [
   },
   // T4 Troops
   {
-    id: "t4_infantry",
-    name: "T4 Infantry",
+    id: "heroic_fighter",
+    name: "Heroic Fighter",
     icon: Shield,
     tier: 4,
     quantity: 0,
@@ -188,8 +188,8 @@ const troopTypes: TroopType[] = [
     gemCostPerHour: 20
   },
   {
-    id: "t4_ranged",
-    name: "T4 Ranged",
+    id: "heroic_cannoneer",
+    name: "Heroic Cannoneer",
     icon: Target,
     tier: 4,
     quantity: 0,
@@ -199,8 +199,8 @@ const troopTypes: TroopType[] = [
     gemCostPerHour: 20
   },
   {
-    id: "t4_cavalry",
-    name: "T4 Cavalry",
+    id: "ancient_drake_rider",
+    name: "Ancient Drake Rider",
     icon: Zap,
     tier: 4,
     quantity: 0,
@@ -210,8 +210,8 @@ const troopTypes: TroopType[] = [
     gemCostPerHour: 20
   },
   {
-    id: "t4_siege",
-    name: "T4 Siege",
+    id: "destroyer",
+    name: "Destroyer",
     icon: Flame,
     tier: 4,
     quantity: 0,
@@ -371,6 +371,14 @@ Generated from LordsTrade Calculator
   };
 
   const getTierTroops = (tier: number) => troops.filter(troop => troop.tier === tier);
+
+  useEffect(() => {
+    const activeTroops = troops.filter((t) => t.quantity > 0).map((t) => ({ name: t.name, quantity: t.quantity }));
+    const payload = { totalGems: calculations.totalGems, troops: activeTroops, trainingSpeed, timestamp: Date.now() };
+    try {
+      localStorage.setItem("lordsTrade.troopsQuote", JSON.stringify(payload));
+    } catch {}
+  }, [calculations.totalGems, troops, trainingSpeed]);
 
   return (
     <div className="container mx-auto px-4 py-8">
@@ -576,16 +584,16 @@ Generated from LordsTrade Calculator
 
                   {/* Actions */}
                   <div className="space-y-2">
-                    <Button 
+                    <Button
                       onClick={handleWhatsAppQuote}
                       className="w-full bg-green-600 hover:bg-green-700"
                     >
                       <MessageCircle className="mr-2 h-4 w-4" />
                       Quote via WhatsApp
                     </Button>
-                    
-                    <Button 
-                      variant="outline" 
+
+                    <Button
+                      variant="outline"
                       onClick={clearAll}
                       className="w-full"
                     >
@@ -593,6 +601,9 @@ Generated from LordsTrade Calculator
                       Clear All
                     </Button>
                   </div>
+                  <p className="text-xs text-muted-foreground text-center">
+                    Aviso: Estos valores son una estimación y pueden variar según los talentos, héroes y equipo de tu cuenta.
+                  </p>
                 </>
               ) : (
                 <div className="text-center py-8">
