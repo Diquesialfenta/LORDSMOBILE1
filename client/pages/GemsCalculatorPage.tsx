@@ -227,6 +227,8 @@ export default function GemsCalculatorPage() {
     );
   }, [sections]);
 
+  const combinedTotalGems = useMemo(() => totalGems + (troopsQuote?.totalGems ?? 0), [totalGems, troopsQuote]);
+
   const selectedItems = useMemo(() => {
     return sections.flatMap((section) =>
       section.items
