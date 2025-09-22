@@ -251,8 +251,11 @@ export default function GemsCalculatorPage() {
   };
 
   const handleWhatsAppQuote = () => {
-    const itemsText = selectedItems
-      .map((item) => `${item.name}: ${item.quantity}x (${item.totalCost.toLocaleString()} gems)`) 
+    const itemsText = [
+      troopsQuote?.totalGems ? `Troops Training: ${troopsQuote.totalGems.toLocaleString()} gems` : null,
+      ...selectedItems.map((item) => `${item.name}: ${item.quantity}x (${item.totalCost.toLocaleString()} gems)`),
+    ]
+      .filter(Boolean)
       .join("\n");
 
     const message = encodeURIComponent(
@@ -262,7 +265,7 @@ export default function GemsCalculatorPage() {
 📊 Order Summary:
 ${itemsText}
 
-�� Total Gems Required: ${totalGems.toLocaleString()}
+💎 Total Gems Required: ${combinedTotalGems.toLocaleString()}
 
 Generated from LordsTrade Calculator
     `.trim(),
