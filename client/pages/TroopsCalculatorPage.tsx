@@ -358,7 +358,7 @@ ${troopsText}
 ${speedupText}
 
 📦 Resources Required:
-��� Food: ${calculations.totalResources.food.toLocaleString()}
+🍖 Food: ${calculations.totalResources.food.toLocaleString()}
 🪨 Stone: ${calculations.totalResources.stone.toLocaleString()}
 🪵 Wood: ${calculations.totalResources.wood.toLocaleString()}
 ⛏️ Ore: ${calculations.totalResources.ore.toLocaleString()}
@@ -371,6 +371,14 @@ Generated from LordsTrade Calculator
   };
 
   const getTierTroops = (tier: number) => troops.filter(troop => troop.tier === tier);
+
+  useEffect(() => {
+    const activeTroops = troops.filter((t) => t.quantity > 0).map((t) => ({ name: t.name, quantity: t.quantity }));
+    const payload = { totalGems: calculations.totalGems, troops: activeTroops, trainingSpeed, timestamp: Date.now() };
+    try {
+      localStorage.setItem("lordsTrade.troopsQuote", JSON.stringify(payload));
+    } catch {}
+  }, [calculations.totalGems, troops, trainingSpeed]);
 
   return (
     <div className="container mx-auto px-4 py-8">
