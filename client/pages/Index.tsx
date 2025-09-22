@@ -263,9 +263,16 @@ export default function Index() {
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
-      <section className="relative py-20 bg-gradient-to-br from-background via-card to-background">
-        <div className="absolute inset-0 bg-grid-pattern opacity-5" />
-        <div className="container mx-auto px-4 relative">
+      <section
+        className="relative min-h-[70vh] py-24 md:py-32 bg-center bg-cover"
+        style={{
+          backgroundImage:
+            'url("https://cdn.builder.io/api/v1/image/assets%2F7419dc2aa296452c903e11d1bbcb25ef%2F2a5dfde84a3f4ad585d231d45c1e7e76?format=webp&width=1600")',
+        }}
+      >
+        <div className="absolute inset-0 bg-gradient-to-b from-background/40 via-background/50 to-background/80" />
+        <div className="absolute inset-0 bg-grid-pattern opacity-10" />
+        <div className="container mx-auto px-4 relative z-10">
           <div className="max-w-4xl mx-auto text-center space-y-8">
             <div className="space-y-4">
               <Badge className="bg-gold text-gold-foreground text-sm px-4 py-2">
@@ -275,7 +282,7 @@ export default function Index() {
                 Trade Lords Mobile Accounts Safely
               </h1>
               <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-                Buy and sell premium Lords Mobile accounts with verified intermediaries. 
+                Buy and sell premium Lords Mobile accounts with verified intermediaries.
                 From Emperor accounts to starter builds, find your perfect match.
               </p>
             </div>
