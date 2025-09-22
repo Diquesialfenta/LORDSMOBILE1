@@ -6,20 +6,20 @@ import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
-import { 
-  Calculator, 
-  Zap, 
-  Sword, 
-  TrendingUp, 
-  Package, 
-  Gift, 
-  Building, 
-  Heart, 
+import {
+  Calculator,
+  Zap,
+  Sword,
+  TrendingUp,
+  Package,
+  Gift,
+  Building,
+  Heart,
   Target,
   MessageCircle,
   Download,
   Plus,
-  Minus
+  Minus,
 } from "lucide-react";
 
 interface CalculatorItem {
@@ -39,219 +39,218 @@ interface CalculatorSection {
 const gemsCalculatorData: CalculatorSection[] = [
   {
     id: "speedups",
-    name: "Speed Ups",
+    name: "Aceleradores",
     icon: Zap,
     items: [
-      { id: "research_1m", name: "Research 1min", cost: 1, quantity: 0 },
-      { id: "research_5m", name: "Research 5min", cost: 3, quantity: 0 },
-      { id: "research_15m", name: "Research 15min", cost: 8, quantity: 0 },
-      { id: "research_1h", name: "Research 1h", cost: 20, quantity: 0 },
-      { id: "research_3h", name: "Research 3h", cost: 50, quantity: 0 },
-      { id: "research_8h", name: "Research 8h", cost: 120, quantity: 0 },
-      { id: "research_24h", name: "Research 24h", cost: 300, quantity: 0 },
-      { id: "construction_1m", name: "Construction 1min", cost: 1, quantity: 0 },
-      { id: "construction_5m", name: "Construction 5min", cost: 3, quantity: 0 },
-      { id: "construction_15m", name: "Construction 15min", cost: 8, quantity: 0 },
-      { id: "construction_1h", name: "Construction 1h", cost: 20, quantity: 0 },
-      { id: "construction_3h", name: "Construction 3h", cost: 50, quantity: 0 },
-      { id: "construction_8h", name: "Construction 8h", cost: 120, quantity: 0 },
-      { id: "construction_24h", name: "Construction 24h", cost: 300, quantity: 0 },
-      { id: "training_1m", name: "Training 1min", cost: 1, quantity: 0 },
-      { id: "training_5m", name: "Training 5min", cost: 3, quantity: 0 },
-      { id: "training_15m", name: "Training 15min", cost: 8, quantity: 0 },
-      { id: "training_1h", name: "Training 1h", cost: 20, quantity: 0 },
-      { id: "training_3h", name: "Training 3h", cost: 50, quantity: 0 },
-      { id: "training_8h", name: "Training 8h", cost: 120, quantity: 0 },
-      { id: "training_24h", name: "Training 24h", cost: 300, quantity: 0 },
-    ]
+      { id: "speed_60m", name: "Speed 60 minutes", cost: 130, quantity: 0 },
+      { id: "speed_3h", name: "Speed 3 Hours", cost: 300, quantity: 0 },
+      { id: "speed_8h", name: "Speed 8 Hours", cost: 650, quantity: 0 },
+      { id: "speed_15h", name: "Speed 15 Hours", cost: 1000, quantity: 0 },
+      { id: "speed_24h", name: "Speed 24 Hours", cost: 1500, quantity: 0 },
+      { id: "speed_3d", name: "Speed 3 Days", cost: 4400, quantity: 0 },
+      { id: "speed_7d", name: "Speed 7 Days", cost: 10000, quantity: 0 },
+      { id: "speed_30d", name: "Speed 30 Days", cost: 40000, quantity: 0 },
+    ],
   },
   {
     id: "combat",
-    name: "Combat",
+    name: "Combate",
     icon: Sword,
     items: [
-      { id: "army_atk_boost_25", name: "Army ATK Boost 25%", cost: 500, quantity: 0 },
-      { id: "army_atk_boost_50", name: "Army ATK Boost 50%", cost: 1000, quantity: 0 },
-      { id: "army_def_boost_25", name: "Army DEF Boost 25%", cost: 500, quantity: 0 },
-      { id: "army_def_boost_50", name: "Army DEF Boost 50%", cost: 1000, quantity: 0 },
-      { id: "army_hp_boost_25", name: "Army HP Boost 25%", cost: 500, quantity: 0 },
-      { id: "army_hp_boost_50", name: "Army HP Boost 50%", cost: 1000, quantity: 0 },
-      { id: "inf_atk_boost_25", name: "Infantry ATK 25%", cost: 200, quantity: 0 },
-      { id: "inf_atk_boost_50", name: "Infantry ATK 50%", cost: 400, quantity: 0 },
-      { id: "ran_atk_boost_25", name: "Ranged ATK 25%", cost: 200, quantity: 0 },
-      { id: "ran_atk_boost_50", name: "Ranged ATK 50%", cost: 400, quantity: 0 },
-      { id: "cav_atk_boost_25", name: "Cavalry ATK 25%", cost: 200, quantity: 0 },
-      { id: "cav_atk_boost_50", name: "Cavalry ATK 50%", cost: 400, quantity: 0 },
-      { id: "siege_atk_boost_25", name: "Siege ATK 25%", cost: 200, quantity: 0 },
-      { id: "siege_atk_boost_50", name: "Siege ATK 50%", cost: 400, quantity: 0 },
-    ]
+      { id: "braveheart", name: "Braveheart", cost: 2000, quantity: 0 },
+      { id: "random_relocator", name: "Random Relocator", cost: 500, quantity: 0 },
+      { id: "relocator", name: "Relocator", cost: 1500, quantity: 0 },
+      { id: "royal_pass", name: "Royal Pass", cost: 100000, quantity: 0 },
+      { id: "winged_boots_25", name: "Winged Boots 25%", cost: 500, quantity: 0 },
+      { id: "winged_boots_50", name: "Winged Boots 50%", cost: 900, quantity: 0 },
+      { id: "atk_boost_20_12h", name: "Attack Boost 20% 12h", cost: 250, quantity: 0 },
+      { id: "atk_boost_20_24h", name: "Attack Boost 20% 24h", cost: 400, quantity: 0 },
+      { id: "army_def_20_12h", name: "Army Defence Boost 20% 12h", cost: 250, quantity: 0 },
+      { id: "army_def_20_24h", name: "Army Defence Boost 20% 24h", cost: 400, quantity: 0 },
+      { id: "army_size_20_4h", name: "Army Size Boost 20% 4h", cost: 2400, quantity: 0 },
+      { id: "army_size_50_4h", name: "Army Size Boost 50% 4h", cost: 5000, quantity: 0 },
+      { id: "shield_8h", name: "Shield 8 Hours", cost: 500, quantity: 0 },
+      { id: "shield_24h", name: "Shield 24 Hours", cost: 1000, quantity: 0 },
+      { id: "shield_3d", name: "Shield 3 Days", cost: 3500, quantity: 0 },
+      { id: "shield_7d", name: "Shield 7 Days", cost: 10000, quantity: 0 },
+      { id: "shield_14d", name: "Shield 14 Days", cost: 25000, quantity: 0 },
+      { id: "anti_scout_24h", name: "Anti-Scout 24h", cost: 600, quantity: 0 },
+      { id: "anti_scout_3d", name: "Anti-Scout 3d", cost: 1200, quantity: 0 },
+      { id: "anti_scout_7d", name: "Anti-Scout 7d", cost: 3000, quantity: 0 },
+    ],
   },
   {
     id: "boosts",
-    name: "Boosts",
+    name: "Potenciadores",
     icon: TrendingUp,
     items: [
-      { id: "research_boost_25", name: "Research Boost 25%", cost: 100, quantity: 0 },
-      { id: "research_boost_50", name: "Research Boost 50%", cost: 200, quantity: 0 },
-      { id: "construction_boost_25", name: "Construction Boost 25%", cost: 100, quantity: 0 },
-      { id: "construction_boost_50", name: "Construction Boost 50%", cost: 200, quantity: 0 },
-      { id: "training_boost_25", name: "Training Boost 25%", cost: 100, quantity: 0 },
-      { id: "training_boost_50", name: "Training Boost 50%", cost: 200, quantity: 0 },
-      { id: "gathering_boost_25", name: "Gathering Boost 25%", cost: 50, quantity: 0 },
-      { id: "gathering_boost_50", name: "Gathering Boost 50%", cost: 100, quantity: 0 },
-      { id: "gold_boost_25", name: "Gold Boost 25%", cost: 50, quantity: 0 },
-      { id: "gold_boost_50", name: "Gold Boost 50%", cost: 100, quantity: 0 },
-    ]
+      { id: "player_exp_25_24h", name: "25% Player EXP Boost 24h", cost: 2500, quantity: 0 },
+      { id: "talent_reset", name: "Talent Reset", cost: 1000, quantity: 0 },
+      { id: "talent_tome", name: "Talent Tome", cost: 1200, quantity: 0 },
+      { id: "quest_admin", name: "Quest Scroll (Admin)", cost: 800, quantity: 0 },
+      { id: "quest_guild", name: "Quest Scroll (Guild)", cost: 1000, quantity: 0 },
+      { id: "vip_500", name: "500 VIP Points", cost: 500, quantity: 0 },
+      { id: "vip_1000", name: "1000 VIP Points", cost: 1000, quantity: 0 },
+      { id: "vip_5000", name: "5000 VIP Points", cost: 5000, quantity: 0 },
+      { id: "lucky_tokens_10", name: "10 Lucky Tokens", cost: 6600, quantity: 0 },
+      { id: "lucky_tokens_100", name: "100 Lucky Tokens", cost: 60000, quantity: 0 },
+      { id: "holy_stars_1000", name: "1000 Holy Stars", cost: 2200, quantity: 0 },
+      { id: "holy_stars_10000", name: "10000 Holy Stars", cost: 20000, quantity: 0 },
+    ],
   },
   {
     id: "resources",
-    name: "Resources",
+    name: "Recursos",
     icon: Package,
     items: [
-      { id: "food_1k", name: "Food 1K", cost: 1, quantity: 0 },
-      { id: "food_5k", name: "Food 5K", cost: 3, quantity: 0 },
-      { id: "food_25k", name: "Food 25K", cost: 10, quantity: 0 },
-      { id: "food_150k", name: "Food 150K", cost: 50, quantity: 0 },
-      { id: "stone_1k", name: "Stone 1K", cost: 1, quantity: 0 },
-      { id: "stone_5k", name: "Stone 5K", cost: 3, quantity: 0 },
-      { id: "stone_25k", name: "Stone 25K", cost: 10, quantity: 0 },
-      { id: "stone_150k", name: "Stone 150K", cost: 50, quantity: 0 },
-      { id: "wood_1k", name: "Wood 1K", cost: 1, quantity: 0 },
-      { id: "wood_5k", name: "Wood 5K", cost: 3, quantity: 0 },
-      { id: "wood_25k", name: "Wood 25K", cost: 10, quantity: 0 },
-      { id: "wood_150k", name: "Wood 150K", cost: 50, quantity: 0 },
-      { id: "ore_1k", name: "Ore 1K", cost: 1, quantity: 0 },
-      { id: "ore_5k", name: "Ore 5K", cost: 3, quantity: 0 },
-      { id: "ore_25k", name: "Ore 25K", cost: 10, quantity: 0 },
-      { id: "ore_150k", name: "Ore 150K", cost: 50, quantity: 0 },
-      { id: "gold_10k", name: "Gold 10K", cost: 5, quantity: 0 },
-      { id: "gold_50k", name: "Gold 50K", cost: 20, quantity: 0 },
-      { id: "gold_250k", name: "Gold 250K", cost: 100, quantity: 0 },
-      { id: "gold_1m", name: "Gold 1M", cost: 350, quantity: 0 },
-    ]
+      { id: "gather_50_24h", name: "Gather Boost 50% 24h", cost: 600, quantity: 0 },
+      { id: "gather_50_7d", name: "Gather Boost 50% 7d", cost: 3360, quantity: 0 },
+      { id: "reduce_upkeep_50_24h", name: "Reduce Upkeep 50% 24h", cost: 2000, quantity: 0 },
+      { id: "reduce_upkeep_50_7d", name: "Reduce Upkeep 50% 7d", cost: 11200, quantity: 0 },
+      { id: "food_20m", name: "Food 20 Million", cost: 10000, quantity: 0 },
+      { id: "food_60m", name: "Food 60 Million", cost: 28000, quantity: 0 },
+      { id: "stone_5m", name: "Stone 5 Million", cost: 10000, quantity: 0 },
+      { id: "stone_15m", name: "Stone 15 Million", cost: 28000, quantity: 0 },
+      { id: "wood_5m", name: "Wood 5 Million", cost: 10000, quantity: 0 },
+      { id: "wood_15m", name: "Wood 15 Million", cost: 28000, quantity: 0 },
+      { id: "ore_5m", name: "Ore 5 Million", cost: 10000, quantity: 0 },
+      { id: "ore_15m", name: "Ore 15 Million", cost: 28000, quantity: 0 },
+      { id: "gold_2m", name: "Gold 2 Million", cost: 10000, quantity: 0 },
+      { id: "gold_6m", name: "Gold 6 Million", cost: 28000, quantity: 0 },
+    ],
   },
   {
     id: "chests",
-    name: "Chests",
+    name: "Cofres",
     icon: Gift,
     items: [
-      { id: "admin_chest", name: "Admin Chest", cost: 675, quantity: 0 },
-      { id: "war_chest", name: "War Chest", cost: 2000, quantity: 0 },
-      { id: "monster_chest", name: "Monster Chest", cost: 1350, quantity: 0 },
-      { id: "guild_chest", name: "Guild Chest", cost: 900, quantity: 0 },
-      { id: "resource_chest", name: "Resource Chest", cost: 450, quantity: 0 },
-      { id: "speed_chest", name: "Speed Chest", cost: 900, quantity: 0 },
-      { id: "treasure_chest", name: "Treasure Chest", cost: 3000, quantity: 0 },
-      { id: "cargo_ship", name: "Cargo Ship", cost: 27000, quantity: 0 },
-    ]
+      { id: "mat_chest_rare", name: "Rare Material Chest", cost: 1500, quantity: 0 },
+      { id: "mat_chest_epic", name: "Epic Material Chest", cost: 3000, quantity: 0 },
+      { id: "mat_chest_legendary", name: "Legendary Material Chest", cost: 3000, quantity: 0 },
+      { id: "jewel_chest_rare", name: "Rare Jewel Chest", cost: 3000, quantity: 0 },
+      { id: "jewel_chest_epic", name: "Epic Jewel Chest", cost: 6000, quantity: 0 },
+      { id: "jewel_chest_legendary", name: "Legendary Jewel Chest", cost: 6000, quantity: 0 },
+      { id: "chisel_i", name: "Chisel I", cost: 400, quantity: 0 },
+      { id: "chisel_ii", name: "Chisel II", cost: 1000, quantity: 0 },
+      { id: "chisel_iii", name: "Chisel III", cost: 2000, quantity: 0 },
+      { id: "chisel_iv", name: "Chisel IV", cost: 3000, quantity: 0 },
+      { id: "chisel_v", name: "Chisel V", cost: 4000, quantity: 0 },
+    ],
   },
   {
     id: "buildings",
-    name: "Buildings",
+    name: "Edificios",
     icon: Building,
     items: [
-      { id: "castle_upgrade", name: "Castle Upgrade", cost: 50000, quantity: 0 },
-      { id: "academy_upgrade", name: "Academy Upgrade", cost: 25000, quantity: 0 },
-      { id: "barracks_upgrade", name: "Barracks Upgrade", cost: 15000, quantity: 0 },
-      { id: "infirmary_upgrade", name: "Infirmary Upgrade", cost: 10000, quantity: 0 },
-      { id: "wall_upgrade", name: "Wall Upgrade", cost: 20000, quantity: 0 },
-      { id: "watchtower_upgrade", name: "Watchtower Upgrade", cost: 8000, quantity: 0 },
-      { id: "prison_upgrade", name: "Prison Upgrade", cost: 5000, quantity: 0 },
-      { id: "altar_upgrade", name: "Altar Upgrade", cost: 12000, quantity: 0 },
-    ]
+      { id: "archaic_tome", name: "Archaic Tome", cost: 900, quantity: 0 },
+      { id: "gold_hammer", name: "Gold Hammer", cost: 2000, quantity: 0 },
+      { id: "war_tomes", name: "War Tomes", cost: 15, quantity: 0 },
+      { id: "steel_cuffs", name: "Steel Cuffs", cost: 15, quantity: 0 },
+      { id: "soul_crystal", name: "Soul Crystal", cost: 15, quantity: 0 },
+      { id: "crystal_pickaxe", name: "Crystal Pickaxe", cost: 20, quantity: 0 },
+      { id: "finish_demolition", name: "Finish Demolition", cost: 20, quantity: 0 },
+    ],
   },
   {
     id: "familiar",
-    name: "Familiar",
+    name: "Familiares",
     icon: Heart,
     items: [
-      { id: "familiar_exp_s", name: "Familiar EXP (S)", cost: 10, quantity: 0 },
-      { id: "familiar_exp_m", name: "Familiar EXP (M)", cost: 25, quantity: 0 },
-      { id: "familiar_exp_l", name: "Familiar EXP (L)", cost: 50, quantity: 0 },
-      { id: "familiar_exp_xl", name: "Familiar EXP (XL)", cost: 100, quantity: 0 },
-      { id: "anima", name: "Anima", cost: 200, quantity: 0 },
-      { id: "familiar_pack", name: "Familiar Pack", cost: 675, quantity: 0 },
-      { id: "elder_pack", name: "Elder Pack", cost: 2700, quantity: 0 },
-    ]
+      { id: "bright_talent_orb", name: "Bright Talent Orb", cost: 3000, quantity: 0 },
+      { id: "brilliant_talent_orb", name: "Brilliant Talent Orb", cost: 7500, quantity: 0 },
+      { id: "merge_60m", name: "Merge 60 Minutes", cost: 260, quantity: 0 },
+      { id: "merge_3h", name: "Merge 3 Hours", cost: 600, quantity: 0 },
+      { id: "merge_8h", name: "Merge 8 Hours", cost: 1300, quantity: 0 },
+      { id: "merge_24h", name: "Merge 24 Hours", cost: 3000, quantity: 0 },
+      { id: "merge_3d", name: "Merge 3 Days", cost: 8800, quantity: 0 },
+      { id: "merge_7d", name: "Merge 7 Days", cost: 20000, quantity: 0 },
+      { id: "anima_2m", name: "2m Anima", cost: 10000, quantity: 0 },
+      { id: "anima_6m", name: "6m Anima", cost: 28000, quantity: 0 },
+      { id: "ancient_core", name: "Ancient Core", cost: 1000, quantity: 0 },
+      { id: "chaos_core", name: "Chaos Core", cost: 7500, quantity: 0 },
+      { id: "pact_merge_boost_10_1h", name: "10% Pact Merging Boost 1 hour", cost: 1000, quantity: 0 },
+    ],
   },
   {
     id: "monster_hunt",
-    name: "Monster Hunt",
+    name: "Cacería",
     icon: Target,
     items: [
-      { id: "energy_5", name: "Energy 5", cost: 25, quantity: 0 },
-      { id: "energy_10", name: "Energy 10", cost: 45, quantity: 0 },
-      { id: "energy_20", name: "Energy 20", cost: 80, quantity: 0 },
-      { id: "energy_50", name: "Energy 50", cost: 180, quantity: 0 },
-      { id: "energy_100", name: "Energy 100", cost: 320, quantity: 0 },
-      { id: "hunt_boost", name: "Hunt Boost", cost: 100, quantity: 0 },
-      { id: "monster_box", name: "Monster Box", cost: 900, quantity: 0 },
-    ]
-  }
+      { id: "mh_atk_25", name: "Monster Hunt ATK Boost 25%", cost: 1000, quantity: 0 },
+      { id: "energy_5000", name: "5000 Energy", cost: 1125, quantity: 0 },
+      { id: "energy_10000", name: "10000 Energy", cost: 2000, quantity: 0 },
+      { id: "energy_20000", name: "20000 Energy", cost: 3500, quantity: 0 },
+      { id: "energy_50000", name: "50000 Energy", cost: 7500, quantity: 0 },
+    ],
+  },
 ];
 
 export default function GemsCalculatorPage() {
   const [sections, setSections] = useState<CalculatorSection[]>(gemsCalculatorData);
 
   const updateQuantity = (sectionId: string, itemId: string, newQuantity: number) => {
-    setSections(prev => prev.map(section => 
-      section.id === sectionId 
-        ? {
-            ...section,
-            items: section.items.map(item =>
-              item.id === itemId 
-                ? { ...item, quantity: Math.max(0, newQuantity) }
-                : item
-            )
-          }
-        : section
-    ));
+    setSections((prev) =>
+      prev.map((section) =>
+        section.id === sectionId
+          ? {
+              ...section,
+              items: section.items.map((item) =>
+                item.id === itemId ? { ...item, quantity: Math.max(0, newQuantity) } : item,
+              ),
+            }
+          : section,
+      ),
+    );
   };
 
   const totalGems = useMemo(() => {
-    return sections.reduce((total, section) => 
-      total + section.items.reduce((sectionTotal, item) => 
-        sectionTotal + (item.cost * item.quantity), 0
-      ), 0
+    return sections.reduce(
+      (total, section) =>
+        total + section.items.reduce((sectionTotal, item) => sectionTotal + item.cost * item.quantity, 0),
+      0,
     );
   }, [sections]);
 
   const selectedItems = useMemo(() => {
-    return sections.flatMap(section => 
+    return sections.flatMap((section) =>
       section.items
-        .filter(item => item.quantity > 0)
-        .map(item => ({
+        .filter((item) => item.quantity > 0)
+        .map((item) => ({
           ...item,
           sectionName: section.name,
-          totalCost: item.cost * item.quantity
-        }))
+          totalCost: item.cost * item.quantity,
+        })),
     );
   }, [sections]);
 
   const clearAll = () => {
-    setSections(prev => prev.map(section => ({
-      ...section,
-      items: section.items.map(item => ({ ...item, quantity: 0 }))
-    })));
+    setSections((prev) =>
+      prev.map((section) => ({
+        ...section,
+        items: section.items.map((item) => ({ ...item, quantity: 0 })),
+      })),
+    );
   };
 
   const handleWhatsAppQuote = () => {
-    const itemsText = selectedItems.map(item => 
-      `${item.name}: ${item.quantity}x (${item.totalCost.toLocaleString()} gems)`
-    ).join('\n');
-    
-    const message = encodeURIComponent(`
+    const itemsText = selectedItems
+      .map((item) => `${item.name}: ${item.quantity}x (${item.totalCost.toLocaleString()} gems)`) 
+      .join("\n");
+
+    const message = encodeURIComponent(
+      `
 🎮 Lords Mobile Gems Calculator Quote
 
 📊 Order Summary:
 ${itemsText}
 
-💎 Total Gems Required: ${totalGems.toLocaleString()}
+�� Total Gems Required: ${totalGems.toLocaleString()}
 
 Generated from LordsTrade Calculator
-    `.trim());
+    `.trim(),
+    );
 
-    window.open(`https://wa.me/?text=${message}`, '_blank');
+    window.open(`https://wa.me/?text=${message}`, "_blank");
   };
 
   return (
@@ -278,10 +277,10 @@ Generated from LordsTrade Calculator
             <TabsList className="grid w-full grid-cols-4 lg:grid-cols-8 mb-6">
               {sections.map((section) => {
                 const Icon = section.icon;
-                const itemCount = section.items.filter(item => item.quantity > 0).length;
+                const itemCount = section.items.filter((item) => item.quantity > 0).length;
                 return (
-                  <TabsTrigger 
-                    key={section.id} 
+                  <TabsTrigger
+                    key={section.id}
                     value={section.id}
                     className="relative flex flex-col items-center gap-1 h-16"
                   >
@@ -316,7 +315,7 @@ Generated from LordsTrade Calculator
                           <div className="flex-1">
                             <div className="font-medium">{item.name}</div>
                             <div className="text-sm text-muted-foreground">
-                              {item.cost.toLocaleString()} gems each
+                              {item.cost.toLocaleString()} gemas c/u
                             </div>
                           </div>
                           <div className="flex items-center space-x-2">
@@ -361,9 +360,7 @@ Generated from LordsTrade Calculator
                 <Package className="h-5 w-5" />
                 Order Summary
               </CardTitle>
-              <CardDescription>
-                Your selected items and total cost
-              </CardDescription>
+              <CardDescription>Your selected items and total cost</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               {selectedItems.length > 0 ? (
@@ -373,39 +370,28 @@ Generated from LordsTrade Calculator
                       <div key={index} className="flex justify-between items-center text-sm">
                         <div className="flex-1">
                           <div className="font-medium truncate">{item.name}</div>
-                          <div className="text-muted-foreground">
-                            {item.quantity}x × {item.cost.toLocaleString()}
-                          </div>
+                          <div className="text-muted-foreground">{item.quantity}x × {item.cost.toLocaleString()}</div>
                         </div>
-                        <div className="font-medium">
-                          {item.totalCost.toLocaleString()}
-                        </div>
+                        <div className="font-medium">{item.totalCost.toLocaleString()}</div>
                       </div>
                     ))}
                   </div>
-                  
+
                   <Separator />
-                  
+
                   <div className="space-y-3">
                     <div className="flex justify-between items-center text-lg font-bold">
                       <span>Total Gems:</span>
                       <span className="text-gold">{totalGems.toLocaleString()}</span>
                     </div>
-                    
+
                     <div className="space-y-2">
-                      <Button 
-                        onClick={handleWhatsAppQuote}
-                        className="w-full bg-green-600 hover:bg-green-700"
-                      >
+                      <Button onClick={handleWhatsAppQuote} className="w-full bg-green-600 hover:bg-green-700">
                         <MessageCircle className="mr-2 h-4 w-4" />
                         Quote via WhatsApp
                       </Button>
-                      
-                      <Button 
-                        variant="outline" 
-                        onClick={clearAll}
-                        className="w-full"
-                      >
+
+                      <Button variant="outline" onClick={clearAll} className="w-full">
                         Clear All
                       </Button>
                     </div>
