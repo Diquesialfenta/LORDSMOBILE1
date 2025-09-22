@@ -584,16 +584,16 @@ Generated from LordsTrade Calculator
 
                   {/* Actions */}
                   <div className="space-y-2">
-                    <Button 
+                    <Button
                       onClick={handleWhatsAppQuote}
                       className="w-full bg-green-600 hover:bg-green-700"
                     >
                       <MessageCircle className="mr-2 h-4 w-4" />
                       Quote via WhatsApp
                     </Button>
-                    
-                    <Button 
-                      variant="outline" 
+
+                    <Button
+                      variant="outline"
                       onClick={clearAll}
                       className="w-full"
                     >
@@ -601,6 +601,9 @@ Generated from LordsTrade Calculator
                       Clear All
                     </Button>
                   </div>
+                  <p className="text-xs text-muted-foreground text-center">
+                    Aviso: Estos valores son una estimación y pueden variar según los talentos, héroes y equipo de tu cuenta.
+                  </p>
                 </>
               ) : (
                 <div className="text-center py-8">
